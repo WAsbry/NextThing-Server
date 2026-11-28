@@ -1,0 +1,12 @@
+target/
+.idea/
+logs/
+*.pem
+*.key
+*.p12
+*.jks
+*.log
+.env
+.env.*
+!.env.example
+application-local.yml

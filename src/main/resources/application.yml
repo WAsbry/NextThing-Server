@@ -1,0 +1,74 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/nextthing?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:nextthing}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+jwt:
+  secret: ${JWT_SECRET}
+  access-token-expiration: 7200000   # 2 hours
+  refresh-token-expiration: 2592000000 # 30 days
+
+ai:
+  deepseek:
+    api-key: ${DEEPSEEK_API_KEY:}
+    base-url: https://api.deepseek.com/
+    model: ${DEEPSEEK_MODEL:deepseek-v4-flash}
+  models:
+    text: ${AI_MODEL_TEXT:}
+    structured-output: ${AI_MODEL_STRUCTURED_OUTPUT:}
+    tool-calling: ${AI_MODEL_TOOL_CALLING:}
+    reasoning: ${AI_MODEL_REASONING:}
+  agent:
+    name: nextthing-assistant
+    session-timeout-minutes: 30
+    max-session-events: ${AI_MAX_SESSION_EVENTS:80}
+
+knowledge:
+  indexer:
+    enabled: ${KNOWLEDGE_INDEXER_ENABLED:true}
+    batch-size: ${KNOWLEDGE_INDEXER_BATCH_SIZE:20}
+    poll-interval-ms: ${KNOWLEDGE_INDEXER_POLL_INTERVAL_MS:5000}
+    initial-delay-ms: ${KNOWLEDGE_INDEXER_INITIAL_DELAY_MS:5000}
+  vector-store:
+    enabled: ${QDRANT_ENABLED:false}
+    host: ${QDRANT_HOST:}
+    port: ${QDRANT_PORT:6334}
+    tls: ${QDRANT_TLS:true}
+    api-key: ${QDRANT_API_KEY:}
+    collection: ${QDRANT_COLLECTION:nextthing_knowledge}
+    model: ${QDRANT_EMBEDDING_MODEL:sentence-transformers/all-MiniLM-L6-v2}
+    vector-size: ${QDRANT_VECTOR_SIZE:384}
+    request-timeout: ${QDRANT_REQUEST_TIMEOUT:30s}
+    max-attempts: ${QDRANT_MAX_ATTEMPTS:2}
+    retry-backoff: ${QDRANT_RETRY_BACKOFF:250ms}
+  relevance-gate:
+    enabled: ${KNOWLEDGE_RELEVANCE_GATE_ENABLED:false}
+    max-candidates: ${KNOWLEDGE_RELEVANCE_GATE_MAX_CANDIDATES:3}
+    max-content-chars: ${KNOWLEDGE_RELEVANCE_GATE_MAX_CONTENT_CHARS:1000}
+  agent-context:
+    enabled: ${KNOWLEDGE_AGENT_CONTEXT_ENABLED:false}
+    max-hits: ${KNOWLEDGE_AGENT_CONTEXT_MAX_HITS:3}
+    max-content-chars-per-hit: ${KNOWLEDGE_AGENT_CONTEXT_MAX_CONTENT_CHARS_PER_HIT:1000}
+    max-total-content-chars: ${KNOWLEDGE_AGENT_CONTEXT_MAX_TOTAL_CONTENT_CHARS:2400}
+
+weather:
+  qweather:
+    enabled: ${QWEATHER_ENABLED:false}
+    api-host: ${QWEATHER_API_HOST:}
+    key-id: ${QWEATHER_KEY_ID:}
+    project-id: ${QWEATHER_PROJECT_ID:}
+    private-key-base64: ${QWEATHER_PRIVATE_KEY_BASE64:}
+    connect-timeout: ${QWEATHER_CONNECT_TIMEOUT:5s}
+    read-timeout: ${QWEATHER_READ_TIMEOUT:10s}
